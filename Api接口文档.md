@@ -15,11 +15,8 @@
 
 | 功能说明 | 获取不同级别的警告数据                              |
 | ---- | ---------------------------------------- |
-| 方法定义 | void getAlertByPage(int start, int pageSize, String severities,
- String states, Object tag, FutureListener listener); |
-| 参数说明 | start:分页的起始位置; pageSize:分页的大小;severities:告警的严重性(1:警告;
-2:次要;3:重要;4:严重);states:告警的状态(0:新产生;5:已确认;10:处理中;
-20:已解决;30:已忽略);tag:网络请求TAG标记; listener:回调操作; |
+| 方法定义 | void getAlertByPage(int start, int pageSize, String severities,String states,<br> Object tag, FutureListener listener); |
+| 参数说明 | start:分页的起始位置; pageSize:分页的大小;severities:告警的严重性(1:警告;2:次要;<br>3:重要;4:严重);states:告警的状态(0:新产生;5:已确认;10:处理中;20:已解决;30:已忽略);<br>tag:网络请求TAG标记; listener:回调操作; |
 | 举例说明 | severities="1,2,3,4";states= "0,5,10,20" |
 | 解析对象 | AlertListResponse                        |
 | 返回类型 | AlertListBean(包含在FutureResult的Attach对象中) |
