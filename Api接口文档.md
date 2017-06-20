@@ -307,11 +307,3 @@
 | 参数说明 | tag:网络请求TAG标记; listener:回调操作;            |
 | 解析对象 | MessageListResponse                      |
 | 返回类型 | List&lt;MessageWrapperBean&gt;(包含在FutureResult的Attach对象中) |
-
-
-
-### 错误异常处理
-
-1、Session过期，需要重新登录错误
-
-当请求返回的code=10020时，SDK会进行 错误处理，会发出Action=com.yuplus.cloudsdk.future.Action.LOGIN_AGAIN_ACTION的广播，需要重新登录的话，可在广播中接收这个Action或者在FutureListener的onFailure()中进行处理。
