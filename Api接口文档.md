@@ -1,5 +1,3 @@
-### Api手册
-
 #### login
 
 | 功能说明 | 账户登录操作                                   |
@@ -11,12 +9,36 @@
 
 
 
+#### getCurrentUserInfo
+
+| 功能说明 | 获取当前的用户信息                                |
+| ---- | ---------------------------------------- |
+| 方法定义 | void getCurrentUserInfo(Object tag, FutureListener listener) |
+| 参数说明 | tag:网络请求TAG标记; listener:回调操作;            |
+| 解析对象 | UserResponse                             |
+| 返回类型 | UserBean(包含在FutureResult的Attach对象中)      |
+
+
+
+#### modifyUserInfo
+
+| 功能说明 | 修改用户信息                                   |
+| ---- | ---------------------------------------- |
+| 方法定义 | void modifyUserInfo(long userId, String loginName, String userName,<br> String officePhone, Object tag, FutureListener listener); |
+| 参数说明 | userId:用户ID; loginName:用户登录名称; userName:用户显示名称; officePhone:办公电话;<br>tag:网络请求TAG标记; listener:回调操作; |
+| 解析对象 | UserResponse                             |
+| 返回类型 | UserBean(包含在FutureResult的Attach对象中)      |
+
+
+
+
+
 #### getAlertByPage
 
 | 功能说明 | 获取不同级别的警告数据                              |
 | ---- | ---------------------------------------- |
-| 方法定义 | void getAlertByPage(int start, int pageSize, String severities,String states,<br> Object tag, FutureListener listener); |
-| 参数说明 | start:分页的起始位置; pageSize:分页的大小;severities:告警的严重性(1:警告;2:次要;<br>3:重要;4:严重);states:告警的状态(0:新产生;5:已确认;10:处理中;20:已解决;30:已忽略);<br>tag:网络请求TAG标记; listener:回调操作; |
+| 方法定义 | void getAlertByPage(int start, int pageSize, String severities, String states, Object tag, FutureListener listener); |
+| 参数说明 | start:分页的起始位置; pageSize:分页的大小;severities:告警的严重性(1:警告;2:次要;3:重要;4:严重);<br>states:告警的状态(0:新产生;5:已确认;10:处理中;20:已解决;30:已忽略);tag:网络请求TAG标记; listener:回调操作; |
 | 举例说明 | severities="1,2,3,4";states= "0,5,10,20" |
 | 解析对象 | AlertListResponse                        |
 | 返回类型 | AlertListBean(包含在FutureResult的Attach对象中) |
@@ -167,6 +189,28 @@
 
 
 
+#### getTicketCategorys
+
+| 功能说明 | 获取到工单流程                                  |
+| ---- | ---------------------------------------- |
+| 方法定义 | getTicketCategorys(Object tag, FutureListener listener); |
+| 参数说明 | tag:网络请求TAG标记; listener:回调操作;            |
+| 解析对象 | TicketCategoryReponse                    |
+| 返回类型 | List<TicketCategoryBean>(包含在FutureResult的Attach对象中) |
+
+
+
+#### getByTicketNo
+
+| 功能说明 | 获取工单详情                                   |
+| ---- | ---------------------------------------- |
+| 方法定义 | getByTicketNo(long ticketNo, Object tag, FutureListener listener); |
+| 参数说明 | tag:网络请求TAG标记; listener:回调操作;            |
+| 解析对象 | TicketDetailResponse                     |
+| 返回类型 | List<TicketDetailBean>(包含在FutureResult的Attach对象中) |
+
+
+
 #### getKpiValueList
 
 | 功能说明 | 获取系统各级别KPI/KQI数据                         |
@@ -263,3 +307,11 @@
 | 参数说明 | tag:网络请求TAG标记; listener:回调操作;            |
 | 解析对象 | MessageListResponse                      |
 | 返回类型 | List&lt;MessageWrapperBean&gt;(包含在FutureResult的Attach对象中) |
+
+
+
+### 错误异常处理
+
+1、Session过期，需要重新登录错误
+
+当请求返回的code=10020时，SDK会进行 错误处理，会发出Action=com.yuplus.cloudsdk.future.Action.LOGIN_AGAIN_ACTION的广播，需要重新登录的话，可在广播中接收这个Action或者在FutureListener的onFailure()中进行处理。
